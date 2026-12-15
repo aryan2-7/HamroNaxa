@@ -2,7 +2,7 @@ name: Deploy HamroNaxa
 
 on:
   push:
-    branches: [main]
+    branches: [frontend]
 
   workflow_dispatch:
 
