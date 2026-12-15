@@ -1,0 +1,1 @@
+{"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"kind": "forest", "rank": 0, "name": null}, "geometry": {"type": "Polygon", "coordinates": [[[85.5917975, 27.6397236], [85.59168087633901, 27.639795126502346], [85.59201773593962, 27.639795126502346], [85.5917975, 27.6397236]]]}}]}

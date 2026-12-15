@@ -1,18 +1,10 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import MyMaps from './components/MyMaps'
 import './App.css'
-import 'leaflet/dist/leaflet.css'
-import { MapContainer, TileLayer } from "react-leaflet";
 
-function myMaps() {
+function App() {
   return (
-    <MapContainer center = {[27.6193, 85.5388]} zoom={14} className="h-screen w-screen">
-      <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" />
-    </MapContainer>
+    <MyMaps />
   );
-  
 }
 
-export default myMaps;
+export default App;
