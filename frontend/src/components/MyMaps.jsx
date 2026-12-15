@@ -8,7 +8,7 @@ function MyMaps() {
   const [data, setData] = useState(null);
 
   useEffect(() => {
-    fetch("/tiles/14/12084/6883.json")
+    fetch(`${import.meta.env.BASE_URL}tiles/14/12084/6883.json`)
       .then(response => response.json())
       .then(result => setData(result))
       .catch(error => console.error("Error loading map:", error));
