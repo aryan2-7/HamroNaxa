@@ -1,15 +1,26 @@
 import heapq
-from math import radians, sin, cos, asin, sqrt
+from math import sqrt
 
 from graph import load_graph
 
 
-# straight line distance in meters (haversine formula)
+# straight line distance in meters, just pythagoras
 def heuristic(a, b):
-    lat1, lon1 = radians(a[0]), radians(a[1])
-    lat2, lon2 = radians(b[0]), radians(b[1])
-    x = sin((lat2 - lat1) / 2) ** 2 + cos(lat1) * cos(lat2) * sin((lon2 - lon1) / 2) ** 2
-    return 2 * 6371009 * asin(sqrt(x))
+    y = (a[0] - b[0]) * 111195  # 1 degree of lat in meters
+    x = (a[1] - b[1]) * 98524  # lon is a bit smaller in nepal
+    return sqrt(x * x + y * y)
+
+
+# map click gives lat lon but astar needs a node id
+def nearest_node(nodes, lat, lon):
+    best = None
+    best_dist = float("inf")
+    for id in nodes:
+        d = heuristic((lat, lon), nodes[id])
+        if d < best_dist:
+            best_dist = d
+            best = id
+    return best
 
 
 def astar(nodes, graph, start, end):
@@ -36,7 +47,7 @@ def astar(nodes, graph, start, end):
                 parent[nb] = cur
                 heapq.heappush(pq, (new + heuristic(nodes[nb], nodes[end]), nb))
 
-    # go backwards from end to get the path
+    # go back from end to get the path
     path = []
     if end in done:
         cur = end
@@ -45,7 +56,7 @@ def astar(nodes, graph, start, end):
             cur = parent[cur]
         path.reverse()
 
-    # frontend needs lat lon not ids
+    # lat lon for frontend
     return {
         "visited": [nodes[i] for i in visited],
         "path": [nodes[i] for i in path],
@@ -55,7 +66,7 @@ def astar(nodes, graph, start, end):
 
 if __name__ == "__main__":
     nodes, graph = load_graph()
-    # just two random nodes to test
+    # test
     res = astar(nodes, graph, "296340448", "553319564")
     print("visited:", len(res["visited"]))
     print("path:", len(res["path"]))
