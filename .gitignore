@@ -223,3 +223,15 @@ __marimo__/
 cache/
 .DS_Store
 
+# --- Frontend (Node / Vite) ---
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.vite/
+npm-debug.log*
+*.local
+
+# --- Generated map data ---
+osm-data/
+*.gpkg
+# frontend/public/tiles/
